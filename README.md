@@ -33,4 +33,4 @@ Para gerar a versão final: `npm run build` (o resultado vai para a pasta `dist/
 
 ## Direitos
 
-© Namalka's Art. Todas as artes pertencem à artista e não podem ser usadas sem autorização.
+© Namalka's Art. Todas as artes pertencem ao artista e não podem ser usadas sem autorização.
