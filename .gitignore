@@ -1,0 +1,16 @@
+# Dependências e build
+node_modules/
+dist/
+
+# Originais em alta resolução e testes (o site usa as versões otimizadas em src/assets)
+img/
+
+# Configurações locais do editor / Claude
+.claude/
+.vscode/
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log
+.env*

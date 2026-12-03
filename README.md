@@ -1,66 +1,59 @@
-# 🎨 Namalka's Art Commissions Portfolio & Management
+# Namalka's Art
 
-[![Status do Projeto](https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow)](#)
+Site de portfólio e comissões da ilustradora **Namalka**: dark fantasy, personagens de RPG e retratos em estilo anime.
 
-## 📌 Sobre o Projeto
-Este é um projeto full-stack (com foco em front-end) desenvolvido para gerenciar solicitações de ilustrações personalizadas (commissions). Além de servir como uma vitrine profissional para o trabalho artístico de Namalka, o site foi construído para demonstrar minhas habilidades em desenvolvimento web, UI/UX e otimização de performance.
+O site é estático (sem back-end nem banco de dados) e fica no ar pelo **GitHub Pages**.
 
-A aplicação conta com uma interface pública para atração de clientes e uma **rota privada (Client Portal)** onde clientes podem acompanhar o status de seus pedidos com segurança.
+## O que tem no site
 
-## ✨ Funcionalidades
+- **Fundo parallax espacial** em WebGL que reage ao mouse (e à inclinação do celular), com estrelas em camadas.
+- **Dois idiomas**: inglês (EUA) e português (Brasil), com botão fixo no canto superior direito. O idioma do navegador é detectado na primeira visita e a escolha fica salva.
+- **Portfólio** com visualizador em tela cheia (setas do teclado, Esc para fechar).
+- **Tabela de preços** com três pacotes: Busto/Ícone, Meio Corpo e Corpo Inteiro.
+- **Termos de Serviço** em formato sanfona.
+- **Botão "Encomendar Arte"**: o cliente escolhe o pacote, descreve a ideia em uma linha e é levado ao **WhatsApp** (com a mensagem pronta), **Instagram** ou **Discord** (a mensagem é copiada para colar).
+- Prévia bonita ao compartilhar o link (Open Graph), favicon e layout responsivo.
 
-### 🌐 Área Pública (Vitrine)
-*   **Galeria de Alta Performance**: Implementação de *Lazy Loading* e imagens otimizadas em formato `.webp` para carregamento ultrarrápido sem perda de qualidade visual.
-*   **Tabela de Preços e T.O.S**: Interface clara para exibição de pacotes de artes e Termos de Serviço.
-*   **Formulário de Pedido Nativo**: Captação de leads e pedidos diretamente pela plataforma, sem depender de ferramentas de terceiros (como Google Forms).
-*   **Design 100% Responsivo**: Abordagem *Mobile-First*, garantindo usabilidade perfeita em qualquer dispositivo.
+## Tecnologias
 
-### 🔒 Área Privada e Admin
-*   **Portal do Cliente**: Rota oculta e autenticada para que os clientes acompanhem o progresso de suas artes (Sketch > Lineart > Finalização).
-*   **Controle de Vagas (Status Toggle)**: Sistema dinâmico para abrir ou fechar vagas de commissions em tempo real.
+[React 18](https://react.dev) · [Vite 5](https://vitejs.dev) · [Tailwind CSS 3](https://tailwindcss.com) · [lucide-react](https://lucide.dev) · WebGL
 
-## 🛠️ Tecnologias e Ferramentas Utilizadas
-*   **Design/Prototipagem**: Photoshop & Carrd.co (Wireframing)
-*   **Front-end**: A definir
-*   **Back-end/BaaS**: A definir
-*   **Otimização de Imagens**: Squoosh / TinyPNG
-*   **Hospedagem**: A definir
+## Rodar no computador
 
----
+Requer [Node.js](https://nodejs.org) 18 ou mais novo.
 
-## 🚀 Roadmap e Checklist de Desenvolvimento
+```bash
+npm install
+npm run dev
+```
 
-### 🎨 1. Planejamento e Design
-- [x] Definir paleta de cores e tipografia
-- [x] Criar wireframe/layout básico
-- [ ] Otimizar e comprimir imagens das artes para web (formato WebP)
+Abra o endereço que aparecer no terminal (normalmente http://localhost:5173).
 
-### 💻 2. Front-end (O Essencial)
-- [ ] Configurar o repositório no GitHub
-- [ ] Criar a `Hero Section` (Nome, especialidade e CTA)
-- [ ] Criar a seção de `Galeria` com sistema de Grid
-- [ ] Criar a seção de `Termos de Serviço (ToS)` e Preços
-- [ ] Criar os links/botões sociais de contato
-- [ ] Configurar Meta Tags e Open Graph para SEO e compartilhamento
-- [ ] Garantir 100% de responsividade (Mobile-first)
+Para gerar a versão final: `npm run build` (o resultado vai para a pasta `dist/`).
 
-### ⚙️ 3. Back-end e Funcionalidades Extras
-- [ ] Criar um formulário próprio no site
-- [ ] Conectar o formulário a uma API/Banco de Dados para salvar os pedidos
-- [ ] Configurar disparo de e-mail automático após solicitação
-- [ ] Adicionar um toggle de status dinâmico ("Vagas Abertas" / "Lista de Espera")
-- [ ] Desenvolver a rota oculta para o Portal do Cliente
+## Publicar no GitHub Pages
 
-### 🚀 4. Deploy e Otimização
-- [ ] Conectar o repositório com a plataforma de hospedagem
-- [ ] Configurar variáveis de ambiente de produção
-- [ ] Publicar site e testar integridade de todos os links
-- [ ] Testar e otimizar a performance no Google Lighthouse
+1. Crie um repositório no GitHub e envie este projeto para a branch `main`.
+2. No repositório, vá em **Settings → Pages** e em **Source** escolha **GitHub Actions**.
+3. Pronto: a cada push na `main`, o workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) gera o site e publica. O endereço aparece na aba **Actions** e em **Settings → Pages**.
 
----
+## Onde editar
 
-## 💻 Como rodar este projeto localmente
+| O quê | Arquivo |
+| --- | --- |
+| Textos do site (inglês e português) | [`src/i18n.jsx`](src/i18n.jsx) |
+| WhatsApp, Instagram e Discord | [`src/contacts.jsx`](src/contacts.jsx) |
+| Preços dos pacotes | [`src/CommissionDialog.jsx`](src/CommissionDialog.jsx) (`PACKAGES`) |
+| Artes do portfólio | [`src/portfolio.js`](src/portfolio.js) e `src/assets/portfolio/` |
+| Logo | `src/assets/logo.webp` |
+| Favicon e imagem de compartilhamento | `public/` |
+| Título e descrição da prévia do link | [`index.html`](index.html) |
 
-1. Clone este repositório:
-   ```bash
-   git clone
+### Adicionar uma arte ao portfólio
+
+1. Salve duas versões em `src/assets/portfolio/`: `art-10-thumb.webp` (até 900 px) e `art-10.webp` (até 2000 px).
+2. Em `src/portfolio.js`, acrescente uma linha com `n: '10'` e o título em inglês e português.
+
+## Direitos
+
+© Namalka's Art. Todas as artes pertencem à artista e não podem ser usadas sem autorização.
